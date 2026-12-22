@@ -1,0 +1,475 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{2.5em}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={The critical density of activated random walk on the line at high sleep rate},pdfauthor={Yitzchak Shmalo}}
+
+\title{The critical density of activated random walk on the line at high sleep rate}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{60K35, 82C22}
+\keywords{activated random walk, critical density, high sleep rate, duality, stationary law}
+
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Let $\rho_c(\lambda)$ be the critical density of activated random walk on $\mathbb Z$ with symmetric nearest-neighbour jumps and sleep rate $\lambda$. It is known from work of Hoffman, Richey and Rolla that $1-\rho_c(\lambda)\ge e^{-c\lambda}$ for large $\lambda$, and Kaufman and Meisel proved that $1-\rho_c(\lambda)$ is smaller than every power of $1/\lambda$. Whether the true rate is exponential was left open. We prove that
+\[
+ \frac{e^{-2\lambda}}{6\lambda}\le 1-\rho_c(\lambda)\le 4e^2\lambda e^{-2\lambda}\qquad(\lambda\ge1),
+\]
+so that $\log(1-\rho_c(\lambda))=-2\lambda+O(\log\lambda)$ as $\lambda\to\infty$. The proof uses the density theorem of Hoffman, Johnson and Junge and the superadditivity of Forien. The new input is a time reversal of the set of active particles in a fully occupied interval. It gives the exact probability that no particle leaves the interval, and a lower bound for the probability that none leaves through a given end. The first yields the lower bound on $1-\rho_c$ through an entropy inequality, and the second yields the upper bound. The exact formula extends to every finite set and every jump law, with ratios of determinants in place of products over gaps.
+\end{abstract}
+
+\maketitle
+\markboth{The critical density of activated random walk at high sleep rate}{The critical density of activated random walk at high sleep rate}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+In activated random walk on $\mathbb Z$ every particle is active or asleep. Active particles perform independent continuous-time simple symmetric random walks with jump rate $1$. An active particle that is alone at its site falls asleep at rate $\lambda>0$. A sleeping particle does not move, and it becomes active when another particle arrives at its site. For each $\lambda$ there is a critical density $\rho_c=\rho_c(\lambda)$. From every translation-ergodic initial law with all particles active and density $\rho$, the system fixates almost surely if $\rho<\rho_c$ and stays active almost surely if $\rho>\rho_c$. This is due to Rolla and Sidoravicius~\cite{RS12} and to Rolla, Sidoravicius and Zindy~\cite{RSZ19}. That $\rho_c<1$ for every $\lambda$ was proved by Basu, Ganguly and Hoffman~\cite{BGH18} for small $\lambda$ and by Hoffman, Richey and Rolla~\cite{HRR23} for all $\lambda$.
+
+As $\lambda\to\infty$ the critical density tends to $1$, and we ask how fast. By~\cite{HRR23}, in the form recorded in~\cite[Section~1.1]{KM25}, there is a constant $c>0$ with $1-\rho_c(\lambda)\ge e^{-c\lambda}$ for large $\lambda$. A heuristic of Asselah, Forien and Gaudilli\`ere~\cite{AFG24} suggested the order $1/\lambda$ in every dimension. Kaufman and Meisel~\cite[Theorem~1]{KM25} proved that $1-\rho_c(\lambda)=o(\lambda^{-n})$ for every $n$. They report that a vote at a workshop in Budapest in 2025, on whether the convergence is polynomial or exponential, ended in a tie. The gap between a superpolynomial upper bound and an exponential lower bound remained.
+
+\subsection{Results}
+\phantomsection\label{def:1}We write $t=1/(2\lambda)$. Let $\nu(x)=\int_0^\infty x^y/\Gamma(1+y)\,dy$ for $x>0$. This is Volterra's function~\cite[Section~18.3]{HTF3}.
+
+\begin{theorem}\label{thm:main}
+For every $\lambda\ge1$,
+\begin{equation}\label{eq:main}
+ \frac{e^{-2\lambda}}{6\lambda}\le1-\rho_c(\lambda)\le4e^2\,\lambda\,e^{-2\lambda}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:asym}
+ \liminf_{\lambda\to\infty}2\lambda e^{2\lambda}(1-\rho_c(\lambda))\ge1,\qquad
+ \limsup_{\lambda\to\infty}\frac{e^{2\lambda}}{\lambda}(1-\rho_c(\lambda))\le4\inf_{x>0}\frac{\nu(x)}{x}.
+\end{equation}
+\end{theorem}
+
+The infimum is attained near $x=0.7226$, and the last constant is about $8.739$. Theorem~\ref{thm:main} gives $\log(1-\rho_c(\lambda))=-2\lambda+O(\log\lambda)$. The two bounds differ by a factor of order $\lambda^2$, which we do not resolve. The upper bound in~\eqref{eq:main} is below $1$ only for $\lambda>2.05$, and it improves on the bound $1-\rho_c(\lambda)\le1/(1+\lambda)$ of~\cite{RS12} from about $\lambda=2.91$ on.
+
+The proof works in finite intervals. \phantomsection\label{def:2}For $N\ge2$ let $V=\{1,\dots,N-1\}$ and kill particles that jump to $0$ or $N$. We call such a jump an exit. Start with one active particle at each site of $V$ and run the system until no active particle is left. Let $X_L$ and $X_R$ be the numbers of particles killed at $0$ and at $N$, and let $X=X_L+X_R$. \phantomsection\label{def:3}Define
+\begin{align}
+ W_N&=\sum_{m\ge0}t^m\sum_{\substack{\ell_1,\dots,\ell_m\ge1\\ \ell_1+\dots+\ell_m\le N-1}}\frac1{\ell_1\cdots\ell_m},\label{eq:W}\\
+ Z_N&=N\sum_{m\ge0}t^m\sum_{\substack{\ell_0,\dots,\ell_m\ge1\\ \ell_0+\dots+\ell_m=N}}\frac1{\ell_0\cdots\ell_m}.\label{eq:Z}
+\end{align}
+The term $m=0$ equals $1$ in both sums.
+
+\begin{proposition}\label{prop:exits}
+For every $\lambda>0$ and $N\ge2$,
+\[
+ \P(X=0)=\frac1{Z_N},\qquad \P(X_L=0)\ge\frac1{W_N},\qquad \E X_L\le W_N-1.
+\]
+\end{proposition}
+
+Proposition~\ref{prop:general} below gives the probability that no particle leaves for an arbitrary finite set and jump law.
+
+\subsection{Where the rate comes from}
+Consider an interval in which every site is occupied. Since jumps are symmetric, a particle that starts at $x$ reaches distance $\ell$ on a given side before it returns to $x$ with probability $1/(2\ell)$. It wakes all particles that it meets. Each active particle falls asleep at rate $\lambda$. If we follow the ancestry of an exit backwards in time, we obtain a random set of sites, which we call the ancestors. A site whose nearest ancestor on a given side is at distance $\ell$ becomes an ancestor at rate $1/(2\ell)$ from that side, and every ancestor disappears at rate $\lambda$. In equilibrium a configuration with gaps $\ell_1,\ell_2,\dots$ has weight proportional to $\prod_i(t/\ell_i)$. A single gap of length at most $N$ has total weight $t\sum_{\ell\le N}1/\ell\approx t\log N$. Exits are unlikely when this is well below $1$ and likely when it is above $1$. The change takes place at $N\approx e^{1/t}=e^{2\lambda}$. An interval of this length loses at most of order $\lambda$ particles on average, which gives the upper bound in~\eqref{eq:main}. In a much longer interval the probability that nobody exits is about $\exp(-Ne^{-2\lambda})$, and the stationary law cannot make full occupancy this unlikely without a density of holes of at least about $e^{-2\lambda}/(2\lambda)$.
+
+\subsection{Earlier work}
+The site-wise representation and the abelian property used below go back to~\cite{RS12}, and we refer to Rolla's survey~\cite{Rol20}. Levine and Liang~\cite{LL24} showed that the stabilization of one active particle per site has exactly the stationary law of the driven-dissipative chain. Hoffman, Johnson and Junge~\cite{HJJ24} proved that the density of this law converges to $\rho_c$ in one dimension. Their proof uses the superadditivity of a related percolation process. Forien~\cite{For25} gave a second proof, based on the superadditivity stated as~\eqref{eq:super} below. We use these results as they stand.
+
+Asselah, Forien and Gaudilli\`ere~\cite{AFG24} already move a particle through occupied sites until it returns to its starting point, on a torus. Our reversal is an instance of duality for additive set-valued processes in the sense of Harris~\cite{Har78}. The dual chain that we find is a finite version of a reversible nearest particle system in the sense of Spitzer~\cite{Spi77}. Griffeath and Liggett~\cite{GL82} and Liggett~\cite{Lig83} studied the critical behaviour of such systems. What is new is that this chain is dual to activated random walk on a full interval, and that it gives bounds which can be used at the length $e^{2\lambda}$.
+
+Forien, Hoffman, Johnson, Meisel, Richey and Rolla~\cite{FHJMRR26} prove that above the critical density a single active particle activates the whole line with positive probability. They credit the case of independent initial numbers to Brown, Hoffman and Son. For transient walks Kaufman and Meisel~\cite[Theorem~2]{KM25} found the first-order asymptotics $1-\rho_c\sim p_{\mathrm{esc}}/\lambda$, where $p_{\mathrm{esc}}$ is the escape probability. In two dimensions their bound $O((\lambda\log\lambda)^{-1})$ almost matches the bound $\Omega((\lambda\log^2\lambda)^{-1})$ of~\cite{AFG24}. In an earlier paper~\cite{Shm26} the author proved a comparison of stationary laws in nested volumes with determinants as multipliers, and an exponentially small bound for the probability that a cube is close to full occupancy. The constants there are for a fixed sleep rate and are far from sharp, so that they give no rate as $\lambda\to\infty$. The proof here is independent of that paper.
+
+Section~\ref{sec:facts} recalls the facts we need. Section~\ref{sec:exits} proves Proposition~\ref{prop:exits}. Sections~\ref{sec:upper} and~\ref{sec:lower} prove the two sides of Theorem~\ref{thm:main}. Section~\ref{sec:num} reports exact and sampled values, and Section~\ref{sec:open} lists open problems. Appendix~\ref{app:notation} lists the notation.
+
+\section{Facts from the literature}\label{sec:facts}
+
+\phantomsection\label{def:4}Put $q=\lambda/(1+\lambda)$. In the site-wise representation every site of $V$ carries an infinite stack of independent instructions. An instruction is ``sleep'' with probability $q$, and it is ``jump left'' or ``jump right'' with probability $(1-q)/2$ each. A site is unstable if it holds an active particle. To topple an unstable site is to use its next unread instruction. A jump instruction moves one particle, and it wakes the particle at the new site if there is one. A sleep instruction puts the particle to sleep if it is alone and has no effect otherwise. Particles that jump out of $V$ are killed. At each site the possible states are ordered by $0<\mathfrak s<1<2<\cdots$, where $\mathfrak s$ is one sleeping particle and $k$ stands for $k$ active particles.
+
+\begin{enumerate}
+\item[(F1)] \emph{Abelian property and monotonicity}~\cite[Lemmas~2.4 and~2.5]{Rol20}. The final configuration and the number of topplings at each site do not depend on the order in which unstable sites are toppled. If $\eta\le\eta'$ at every site, then with the same stacks stabilizing $\eta$ uses at each site at most as many topplings as stabilizing $\eta'$.
+\item[(F2)] \emph{Exact sampling}~\cite{LL24}. Let $\pi$ be the law of the configuration obtained by stabilizing one active particle at each site of $V$. If a configuration has law $\pi$, one active particle is added at a fixed site and the result is stabilized with fresh instructions, then the new configuration has law $\pi$. Indeed, by (F1) we may start from $\mathbf 1_V$ plus the extra particle, move the extra particle until it is killed, and then stabilize $\mathbf 1_V$.
+\item[(F3)] \emph{Density theorem and superadditivity}~\cite{HJJ24,For25}. \phantomsection\label{def:5}Let $S_n$ be the number of sleeping particles under $\pi$ when $V$ has $n$ sites. Then $S_n/n\to\rho_c$ in probability, and for all $n,m\ge1$
+\begin{equation}\label{eq:super}
+ S_{n+m+1}\ \text{stochastically dominates}\ S_n+S_m',
+\end{equation}
+where $S_m'$ is a copy of $S_m$ independent of $S_n$. See~\cite[Theorem~2 and Proposition~1]{For25}.
+\end{enumerate}
+
+With $n=N-1$, conservation of particles gives $S_{N-1}+X=N-1$.
+
+\section{Particles that leave an interval}\label{sec:exits}
+
+\subsection{Restarting after an exit}
+We first reduce the mean of $X_L$ to the probability that $X_L=0$.
+
+\begin{lemma}\label{lem:restart}
+For all integers $j,k\ge0$ we have $\P(X_L\ge j+k)\le\P(X_L\ge j)\,\P(X_L\ge k)$. Consequently $\E X_L\le1/\P(X_L=0)-1$.
+\end{lemma}
+
+\begin{proof}
+We may assume $j\ge1$. Topple in the following order. If some site holds two particles, topple it. Otherwise topple the leftmost unstable site. Starting from $\mathbf 1_V$ there is never more than one site with two particles, and no site holds three. After a particle has been killed, every site holds at most one particle.
+
+On the event $X_L\ge j$ stop when the $j$-th particle is killed at $0$. The configuration $\eta$ at that time satisfies $\eta\le\mathbf 1_V$. The unread instructions are independent of the past and have the original law. The number of further exits at $0$ is the number of ``jump left'' instructions among those used at site $1$ from now on. By (F1) this is at most the corresponding number when $\mathbf 1_V$ is stabilized with the same unread instructions. That number has the law of $X_L$. This proves the first claim.
+
+Let $p=\P(X_L=0)$, which is positive because all particles may fall asleep at once. Then $\P(X_L\ge k)\le(1-p)^k$ for $k\ge1$, and summing over $k$ gives $\E X_L\le(1-p)/p$.
+\end{proof}
+
+\subsection{A process on sets}
+Attach to every $x\in V$ two independent Poisson processes, one of sleep marks with rate $\lambda$ and one of excursion marks with rate $1$. Each excursion mark at $x$ carries an independent simple random walk that starts with a jump from $x$ and stops when it first returns to $x$ or hits $\{0,N\}$. \phantomsection\label{def:6}Fix a set $\partial\subseteq\{0,N\}$ of targets. We need the cases $\partial=\{0\}$ and $\partial=\{0,N\}$. For an excursion let $R\subseteq V$ be the set of sites of $V$ that it visits, including $x$.
+
+Define a process $A_s$ of subsets of $V\cup\{*\}$, started from $A_0=V$. The point $*$ is never removed.
+\begin{itemize}
+\item At a sleep mark at $x$, remove $x$.
+\item At an excursion mark at $x$ whose walk stops in $\partial$: if $x\in A_{s-}$, add the point $*$.
+\item At any other excursion mark at $x$: if $x\in A_{s-}$, add $R$.
+\end{itemize}
+
+\begin{lemma}\label{lem:couple}
+Let $Y$ be the number of particles killed in $\partial$. Then $\P(Y\ge1)\le\P(*\in A_s\text{ for some }s)$, with equality if $\partial=\{0,N\}$.
+\end{lemma}
+
+\begin{proof}
+We run activated random walk with the marks. The configurations at the times between marks have at most one particle at each site. At a sleep mark at $x$, if $x$ holds an active particle, topple $x$ and use the instruction ``sleep''. At an excursion mark at $x$, if $x$ holds an active particle, that particle jumps along the walk. When it arrives at an occupied site $y$, the site $y$ has two active particles. We topple $y$ until a jump instruction appears, and let one particle follow it. The ``sleep'' instructions read on the way have no effect, since $y$ holds two particles. One active particle stays at $y$. We continue until the moving particle reaches an empty site or is killed. The site $x$ is empty after the first jump, so the moving particle stops at the latest when it returns to $x$. Its trajectory is therefore an initial piece of the walk attached to the mark. At an active site the next mark is a sleep mark with probability $q$, and jumps are symmetric. Hence the instructions used have the law prescribed by the stacks, and only unstable sites are toppled. By (F1) the number of particles killed in $\partial$ has the law of $Y$.
+
+Let $a_s$ be the set of active sites at time $s$. We claim that $a_s\subseteq A_s$ until a particle is killed in $\partial$ or $*$ is added. This holds at time $0$. Sleep marks preserve the inclusion. Consider an excursion mark at $x\in a_{s-}\subseteq A_{s-}$ whose walk does not stop in $\partial$. New active sites lie on the trajectory of the moving particle, hence in $R$, which is added to $A$. If $x\notin a_{s-}$, then $a$ does not change and $A$ does not lose a site. If a particle is killed in $\partial$ at a mark at $x$, then $x\in a_{s-}\subseteq A_{s-}$ and the walk stops in $\partial$, so $*$ is added at that time. This proves the inequality.
+
+Let $\partial=\{0,N\}$. We show that $a_s=A_s\cap V$ until $*$ is added. Before that time no particle has been killed, so all sites are occupied at the times between marks. A moving particle can then stop only at $x$ or in $\partial$. In the first case it follows the whole walk, and $R$ becomes active in both processes. In the second case a particle is killed and $*$ is added.
+\end{proof}
+
+\subsection{Reversal of time}
+\begin{proof}[Proof of Proposition~\ref{prop:exits}]
+At each mark the set $A$ is replaced by $\Phi(A)$ for a map $\Phi$ with $\Phi(A\cup B)=\Phi(A)\cup\Phi(B)$ and $\Phi(\emptyset)=\emptyset$. For $B\subseteq V\cup\{*\}$ put $\Psi(B)=\{y:\Phi(\{y\})\cap B\ne\emptyset\}$. Then $\Phi(A)\cap B\ne\emptyset$ if and only if $A\cap\Psi(B)\ne\emptyset$. Fix $T>0$, start from the set $\{*\}$ at time $T$ and apply the maps $\Psi$ backwards through the marks in $[0,T]$. \phantomsection\label{def:7}The point $*$ always stays in the set. Let $D_T\subseteq V$ be the rest of the set when time $0$ is reached. Since $A_0=V$,
+\begin{equation}\label{eq:dual}
+ \P(*\in A_T)=\P(D_T\ne\emptyset).
+\end{equation}
+
+We describe the effect of $\Psi$ on a set $D\cup\{*\}$ with $D\subseteq V$. For $y\ne x$ a mark at $x$ has $\Phi(\{y\})=\{y\}$, so only the membership of $x$ can change.
+\begin{itemize}
+\item At a sleep mark, $\Phi(\{x\})=\emptyset$ and $x$ is removed from $D$.
+\item At an excursion mark whose walk stops in $\partial$, $\Phi(\{x\})=\{x,*\}$ and $x$ belongs to the new set.
+\item At any other excursion mark, $\Phi(\{x\})=R\ni x$. If $x\in D$, it stays. If $x\notin D$, it is inserted exactly when $R\cap D\ne\emptyset$.
+\end{itemize}
+So $x\notin D$ is inserted when the walk hits $D\cup\partial$ before it returns to $x$ and before it hits $\{0,N\}\setminus\partial$. Let $l$ be the largest element of $D\cup\partial$ below $x$ and let $r$ be the smallest element above $x$, if there is one. By gambler's ruin the insertion rate is
+\begin{equation}\label{eq:rate}
+ \frac1{2(x-l)}+\frac1{2(r-x)},
+\end{equation}
+where the second term is absent if $r$ does not exist. Here we used that $0\in\partial$. If the walk goes right and $r$ does not exist, it returns to $x$ or stops at $N\notin\partial$ without meeting $D$.
+
+The reversed marks form Poisson processes with the same law. \phantomsection\label{def:11}Hence $D_T$ is the state at time $T$ of a continuous-time Markov chain on the subsets of $V$ that starts at $\emptyset$, deletes each point at rate $\lambda$ and inserts points at rate~\eqref{eq:rate}. All these rates are positive, so the chain is irreducible. Give $D=\{x_1<\dots<x_m\}$ the weight
+\[
+ w(D)=t^m\prod_{i=1}^m\frac1{x_i-x_{i-1}}\quad(\partial=\{0\}),\qquad
+ w(D)=t^m\,N\prod_{i=1}^{m+1}\frac1{x_i-x_{i-1}}\quad(\partial=\{0,N\}),
+\]
+with $x_0=0$ and, in the second case, $x_{m+1}=N$. Inserting $x$ between neighbours $l$ and $r$ multiplies the weight by
+\[
+ t\,\frac{r-l}{(x-l)(r-x)}=t\Bigl(\frac1{x-l}+\frac1{r-x}\Bigr).
+\]
+Inserting $x$ as the last point in the first case multiplies it by $t/(x-l)$. Since $t=1/(2\lambda)$, both factors equal the insertion rate~\eqref{eq:rate} divided by $\lambda$. So the chain is reversible with respect to $w$. In both cases $w(\emptyset)=1$. The sum of all weights is $W_N$ in the first case and $Z_N$ in the second, as one sees by writing $\ell$ for the gaps.
+
+The events $\{*\in A_T\}$ increase with $T$. By~\eqref{eq:dual} and convergence to equilibrium, the probability that $*$ is ever added equals $1-1/W_N$ in the first case and $1-1/Z_N$ in the second. Lemma~\ref{lem:couple} gives the first two statements, and Lemma~\ref{lem:restart} gives the third.
+\end{proof}
+
+\subsection{Other sets and jump laws}
+The reversal does not need an interval. \phantomsection\label{def:10}Let $V$ be a finite set and let $P=(P(x,y))_{x,y\in V}$ be a nonnegative matrix with $P(x,x)=0$ and $\sum_yP(x,y)\le1$. A particle that jumps from $x$ goes to $y$ with probability $P(x,y)$ and leaves $V$ with the remaining probability. We assume that from every site a particle can leave $V$ in finitely many jumps. For $U\subseteq V$ let $I_U$ be the identity matrix on $U$, let $P_U$ be the restriction of $P$ to $U$, and put $d(U)=\det(I_U-P_U)$, with $d(\emptyset)=1$.
+
+\begin{proposition}\label{prop:general}
+Start with one active particle at each site of $V$ and stabilize. Then
+\begin{equation}\label{eq:general}
+ \P(\text{no particle leaves }V)=\Bigl(\sum_{D\subseteq V}\lambda^{-\abs D}\,\frac{d(V)}{d(V\setminus D)}\Bigr)^{-1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Attach the marks as before, with walks that jump according to $P$ and stop at the first return to $x$ or when they leave $V$. \phantomsection\label{def:14}Every exit from $V$ is a target. The equality case of Lemma~\ref{lem:couple} and the reversal use nothing about the jump law. So the probability in~\eqref{eq:general} is the equilibrium probability of $\emptyset$ for the chain that deletes each point of $D$ at rate $\lambda$ and inserts $x\notin D$ at a rate $e_D(x)$, the probability that the walk from $x$ hits $D$ or leaves $V$ before it returns to $x$. For $U=V\setminus D$ the matrix $(I_U-P_U)^{-1}$ is the Green function of the walk killed outside $U$, and its entry at $(x,x)$ is $1/e_D(x)$. By Cramer's rule $e_D(x)=d(U)/d(U\setminus\{x\})>0$. Put $w(D)=\lambda^{-\abs D}d(V)/d(V\setminus D)$. Then
+\[
+ \frac{w(D\cup\{x\})}{w(D)}=\frac1\lambda\,\frac{d(V\setminus D)}{d(V\setminus(D\cup\{x\}))}=\frac{e_D(x)}\lambda.
+\]
+So the chain is reversible with respect to $w$, and $w(\emptyset)=1$.
+\end{proof}
+
+For an interval with $k$ sites and symmetric nearest-neighbour jumps $d=(k+1)2^{-k}$, and~\eqref{eq:general} becomes $\P(X=0)=1/Z_N$. If the walk jumps right with probability $p\ne\frac12$, then $d=(p^{k+1}-(1-p)^{k+1})/(2p-1)$, and the weights still factor over gaps.
+
+\section{The upper bound}\label{sec:upper}
+
+\begin{lemma}\label{lem:density}
+For every $\lambda>0$ and $N\ge2$ we have $1-\rho_c(\lambda)\le(2W_N-1)/N$.
+\end{lemma}
+
+\begin{proof}
+Iterating~\eqref{eq:super} gives $\E S_{kN-1}\ge k\,\E S_{N-1}$ for $k\ge1$. Divide by $kN$ and let $k\to\infty$. Since $0\le S_n/n\le1$, convergence in probability gives $\rho_c\ge\E S_{N-1}/N$. By symmetry $\E S_{N-1}=N-1-2\E X_L$, and Proposition~\ref{prop:exits} gives
+\[
+ 1-\rho_c\le\frac{1+2\E X_L}N\le\frac{2W_N-1}N.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in~\eqref{eq:main}]
+\phantomsection\label{def:8}Let $H_M=\sum_{\ell\le M}1/\ell$. In~\eqref{eq:W} each $\ell_i$ is at most $N-1$. If $tH_{N-1}<1$ we obtain
+\[
+ W_N\le\sum_{m\ge0}(tH_{N-1})^m=\frac1{1-tH_{N-1}}.
+\]
+Let $\lambda\ge1$ and choose $N\ge2$ such that $H_{N-1}\le2\lambda-1<H_N$. Then $tH_{N-1}\le1-1/(2\lambda)$ and $W_N\le2\lambda$. Also $H_N\le1+\log N$, so $N>e^{2\lambda-2}$. By Lemma~\ref{lem:density},
+\[
+ 1-\rho_c(\lambda)\le\frac{4\lambda}N\le4e^2\lambda e^{-2\lambda}.\qedhere
+\]
+\end{proof}
+
+For the better constant we compute $W_N$ exactly.
+
+\begin{lemma}\label{lem:gamma}
+For all $\lambda>0$ and $N\ge1$,
+\begin{equation}\label{eq:gamma}
+ tW_N=\int_0^\infty e^{-2\lambda y}\,\frac{\Gamma(N+y)}{\Gamma(N)\Gamma(1+y)}\,dy.
+\end{equation}
+If $N\to\infty$ and $\lambda\to\infty$ with $Ne^{-2\lambda}\to x\in(0,\infty)$, then $tW_N\to\nu(x)$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:12}Let $u(z)=-\log(1-z)=\sum_{\ell\ge1}z^\ell/\ell$. By~\eqref{eq:W} the generating function is
+\[
+ \sum_{N\ge1}W_Nz^{N-1}=\frac1{(1-z)(1-tu(z))}.
+\]
+For small $z\ge0$ we have $u(z)<1/t=2\lambda$ and
+\[
+ \frac t{1-tu(z)}=\int_0^\infty e^{-y(2\lambda-u(z))}\,dy=\int_0^\infty e^{-2\lambda y}(1-z)^{-y}\,dy.
+\]
+The coefficient of $z^{N-1}$ in $(1-z)^{-1-y}$ is $\Gamma(N+y)/(\Gamma(N)\Gamma(1+y))\ge0$, and~\eqref{eq:gamma} follows by comparing coefficients.
+
+For fixed $y$ we have $\Gamma(N+y)/\Gamma(N)\sim N^y$, so the integrand converges to $x^y/\Gamma(1+y)$. To dominate it, note that $(\log\Gamma)'(v)\le\log v$ for $v>0$. Hence $\Gamma(N+y)/\Gamma(N)\le(N+y)^y$, and the integrand is at most
+\[
+ (Ne^{-2\lambda})^y\,\frac{(1+y/N)^y}{\Gamma(1+y)}.
+\]
+Fix an integer $N_0>2ex$. For $N\ge N_0$ and $y>0$ we have
+\[
+ \Bigl(1+\frac yN\Bigr)^y\le\Bigl(1+\frac y{N_0}\Bigr)^y=\Bigl(\frac y{N_0}\Bigr)^y\Bigl(1+\frac{N_0}y\Bigr)^y\le\Bigl(\frac y{N_0}\Bigr)^ye^{N_0}.
+\]
+Also $\Gamma(1+y)\ge(y/e)^y$. If $N$ is so large that $eNe^{-2\lambda}/N_0\le\frac12$, the integrand is at most $e^{N_0}2^{-y}$. Dominated convergence gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of the second part of~\eqref{eq:asym}]
+Fix $x>0$ and let $N=\lfloor xe^{2\lambda}\rfloor$. By Lemma~\ref{lem:gamma}, $W_N=(1+o(1))2\lambda\nu(x)$. By Lemma~\ref{lem:density},
+\[
+ \limsup_{\lambda\to\infty}\frac{e^{2\lambda}}\lambda(1-\rho_c(\lambda))\le\limsup_{\lambda\to\infty}\frac{e^{2\lambda}}{\lambda}\cdot\frac{2W_N}{N}=\frac{4\nu(x)}x.
+\]
+Now take the infimum over $x$.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+\phantomsection\label{def:9}Let $h(\delta)=-\delta\log\delta-(1-\delta)\log(1-\delta)$ and $\delta=\delta(\lambda)=1-\rho_c(\lambda)$.
+
+\begin{lemma}\label{lem:entropy}
+For every $\lambda>0$,
+\begin{equation}\label{eq:entropy}
+ -\log\bigl(1-e^{-2\lambda}\bigr)\le h(\delta)+\delta\log\Bigl(1+\frac1\lambda\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $V=\{1,\dots,N-1\}$ and let $\pi$ be as in (F2). \phantomsection\label{def:13}A stable configuration is determined by its set $H$ of empty sites, and we write $\pi(H)$ for its probability. By Proposition~\ref{prop:exits}, $\pi(\emptyset)=\P(X=0)=1/Z_N$. Start from law $\pi$, add an active particle at each site of a fixed set $H$, one after the other, and stabilize each time. By (F2) the law remains $\pi$. If the empty sites at the start are exactly those in $H$, then with probability at least $q^{\abs H}$ the first instruction used by each added particle is ``sleep'', and the result is full. Therefore
+\[
+ \pi(\emptyset)\ge q^{\abs H}\pi(H),\qquad\text{that is,}\qquad -\log\pi(H)\ge\log Z_N-\abs H\log\frac1q.
+\]
+Averaging over $\pi$, and using $\E\abs H=\E X$, we see that the entropy of $\pi$ is at least $\log Z_N-\E X\log(1/q)$. By subadditivity of entropy and concavity of $h$ it is at most $(N-1)h(\E X/(N-1))$. Hence
+\begin{equation}\label{eq:finite}
+ \frac{\log Z_N}{N-1}\le h\Bigl(\frac{\E X}{N-1}\Bigr)+\frac{\E X}{N-1}\log\frac1q.
+\end{equation}
+By (F3), $\E X/(N-1)=1-\E S_{N-1}/(N-1)\to\delta$. So the right side of~\eqref{eq:finite} converges to the right side of~\eqref{eq:entropy}.
+
+By~\eqref{eq:Z}, $Z_N/N$ is the coefficient of $z^N$ in
+\[
+ \sum_{m\ge0}t^mu(z)^{m+1}=\frac{u(z)}{1-tu(z)},\qquad u(z)=-\log(1-z).
+\]
+All coefficients are positive, and the sum tends to infinity as $z\uparrow1-e^{-2\lambda}$, where $u(z)=1/t$. So its radius of convergence is at most $1-e^{-2\lambda}$. This gives $\limsup_N\frac1N\log Z_N\ge-\log(1-e^{-2\lambda})$. Taking the limit in~\eqref{eq:finite} along a suitable subsequence proves~\eqref{eq:entropy}.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{thm:main}]
+Since $-(1-\delta)\log(1-\delta)\le\delta$, Lemma~\ref{lem:entropy} gives
+\[
+ e^{-2\lambda}<\psi(\delta),\qquad \psi(s)=s\Bigl(1+\log\frac1s+\log\Bigl(1+\frac1\lambda\Bigr)\Bigr).
+\]
+In particular $\delta>0$. The function $\psi$ is increasing on $(0,1]$, because its derivative is $\log(1/s)+\log(1+1/\lambda)>0$.
+
+Let $\lambda\ge1$ and $s_0=e^{-2\lambda}/(6\lambda)$. Then
+\[
+ e^{2\lambda}\psi(s_0)=\frac{1+2\lambda+\log(6(\lambda+1))}{6\lambda}.
+\]
+The right side is decreasing in $\lambda$, and at $\lambda=1$ it is $(3+\log12)/6<0.92$. So $\psi(s_0)<e^{-2\lambda}<\psi(\delta)$ and $\delta>s_0$.
+
+Now fix $\varepsilon\in(0,1)$ and let $s_1=(1-\varepsilon)e^{-2\lambda}/(2\lambda)$. Then $e^{2\lambda}\psi(s_1)=(1-\varepsilon)(2\lambda+O(\log\lambda))/(2\lambda)\to1-\varepsilon$. For large $\lambda$ this is below $1$, and $\delta>s_1$ as before. This proves the first part of~\eqref{eq:asym}.
+\end{proof}
+
+\section{Exact and sampled values}\label{sec:num}
+
+For at most $7$ sites and $\lambda\in\{\frac12,1,2\}$ we solved the linear equations for the full process, always toppling the leftmost active particle. This uses neither the marks nor the reversal of Section~\ref{sec:exits}. In all $21$ cases $\P(X=0)$ agreed with $1/Z_N$ to $10$ decimals, and the inequalities $\P(X_L=0)\ge1/W_N$ and $\E X_L\le1/\P(X_L=0)-1$ held. For example, with $\lambda=1$ and $7$ sites, $\P(X_L=0)=0.29349$ against $1/W_N=0.18183$, and $\E X_L=1.0560$ against the bound $2.4073$ of Lemma~\ref{lem:restart}. We also solved the system for five jump laws on at most $6$ sites and $\lambda\in\{\frac12,1,3\}$, among them a biased line, a $2\times3$ piece of the square lattice and two random matrices. The result agreed with~\eqref{eq:general} to $12$ decimals in all $15$ cases.
+
+Table~\ref{tab:exits} gives sample means of $X$ for $N$ close to $\frac12e^{2\lambda}$, $e^{2\lambda}$ and $2e^{2\lambda}$. For $\lambda=3$ we sampled only the first two of these lengths. Proposition~\ref{prop:exits} bounds $\E X$ by $2W_N-2$. By the proof of Lemma~\ref{lem:density}, $(1+\E X)/N$ is an upper bound for $1-\rho_c$ at every $N$. The last column shows this bound multiplied by $e^{2\lambda}$, with the sample mean in place of $\E X$. The values of $\E X$ grow more slowly than the proved bound. They do not decide whether they stay bounded at $N\approx e^{2\lambda}$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrccc@{}}
+\toprule
+$\lambda$ & $N$ & samples & mean of $X$ (s.e.) & $2W_N-2$ & $e^{2\lambda}(1+\overline X)/N$\\
+\midrule
+$1.0$ & 4 & 20000 & 1.174 (0.006) & 3.083 & 4.015\\
+$1.0$ & 7 & 20000 & 1.900 (0.007) & 7.216 & 3.061\\
+$1.0$ & 15 & 20000 & 3.325 (0.010) & 31.854 & 2.130\\
+$1.5$ & 10 & 20000 & 1.783 (0.008) & 4.885 & 5.590\\
+$1.5$ & 20 & 20000 & 2.706 (0.010) & 11.935 & 3.722\\
+$1.5$ & 40 & 20000 & 3.971 (0.012) & 41.913 & 2.496\\
+$2.0$ & 27 & 8000 & 2.334 (0.015) & 7.043 & 6.741\\
+$2.0$ & 55 & 8000 & 3.278 (0.018) & 16.497 & 4.247\\
+$2.0$ & 109 & 8000 & 4.528 (0.020) & 54.864 & 2.769\\
+$2.5$ & 74 & 3000 & 2.811 (0.027) & 9.341 & 7.643\\
+$2.5$ & 148 & 3000 & 3.654 (0.031) & 20.676 & 4.667\\
+$2.5$ & 297 & 3000 & 5.000 (0.035) & 68.564 & 2.998\\
+$3.0$ & 202 & 1000 & 3.241 (0.051) & 11.639 & 8.470\\
+$3.0$ & 403 & 1000 & 3.962 (0.057) & 25.202 & 4.967\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Particles killed when a full interval with $N-1$ sites is stabilized.}\label{tab:exits}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{What is the order of $e^{2\lambda}(1-\rho_c(\lambda))$?} It lies between $(1-o(1))/(2\lambda)$ and a constant times $\lambda$. The upper bound loses in Lemma~\ref{lem:restart}, where after every exit the configuration is replaced by the full one, and in Lemma~\ref{lem:couple} for a single target. The lower bound loses in~\eqref{eq:finite}. That inequality is close to an equality only if the holes are nearly independent and if, for a typical set $H$, a full configuration after the additions at $H$ comes mostly from the start whose empty sites are exactly $H$. Table~\ref{tab:exits} suggests that the upper bound is too large.
+\item \emph{Does the generating function of $X_L$ have only real zeros?} In all $54$ cases with at most $6$ sites and $\lambda$ between $0.1$ and $30$ that we solved numerically, the polynomials $\sum_k\P(X_L=k)z^k$ and $\sum_k\P(X=k)z^k$ have only real zeros. If this holds for $X_L$ in general, then $X_L$ has the law of a sum of independent indicators with some success probabilities $p_i<1$. Since $p_i\le-\log(1-p_i)$, Proposition~\ref{prop:exits} gives $\E X_L\le-\log\P(X_L=0)\le\log W_N$. With the choice of $N$ made in Section~\ref{sec:upper}, the factor $\lambda$ in~\eqref{eq:main} improves to $\log\lambda$, up to a constant. The random set of occupied sites is not strongly Rayleigh in general. For four sites and $\lambda=5$ we found a numerical violation, so a proof has to use more than negative dependence of the sites.
+\item \emph{Does $X$ converge in law when $N\sim xe^{2\lambda}$ and $\lambda\to\infty$?} As in Lemma~\ref{lem:gamma} one finds $t^2Z_N\to x\nu'(x)$, so $\P(X=0)\sim1/(4\lambda^2x\nu'(x))$. The reversal in Section~\ref{sec:exits} stops at the first exit and says nothing about the later ones.
+\item \emph{How does the exponential rate break down for slightly biased walks?} For a walk that jumps right with probability $p\ne\frac12$, \cite[Theorem~2]{KM25} gives $1-\rho_c\sim\abs{2p-1}/\lambda$ as $\lambda\to\infty$. For $p=\frac12$ the order is $e^{-2\lambda}$ up to powers of $\lambda$. Find the size of $\abs{2p-1}$, as a function of $\lambda$, at which one regime gives way to the other. Forien's results cover every $p\in(0,1)$, and by Proposition~\ref{prop:general} the probability that no particle leaves an interval is still explicit. The upper bound needs in addition the exits through each end separately.
+\item \emph{Symmetric jump laws of finite range.} For nearest-neighbour jumps the weights factor over gaps, because the walk cannot pass an ancestor without meeting it. For longer jumps~\eqref{eq:general} still holds, but the determinants do not factor, and we do not know the growth rate of the sum. Is $\log(1-\rho_c)\sim-c\lambda$, and how does $c$ depend on the variance?
+\item \emph{The first correction in dimension two.} The bounds of~\cite{KM25} and~\cite{AFG24} leave a factor $\log\lambda$. Lemma~\ref{lem:restart} holds on every finite graph for the number of exits through a set of boundary edges. In a square with $(N-1)^2$ sites the first instruction used at each boundary site is a jump out of the square with probability at least $1/(4(1+\lambda))$. So the probability of no exit is at most $e^{-(N-1)/(1+\lambda)}$, and the bound of the lemma is useless unless $N$ is of order $\lambda$ at most. A version for exits that activate a macroscopic region might do better.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, connected to Math Brain~\cite{MathBrainRepo} and working inside the
+Brain framework~\cite{BrainFramework}, a shared, persistent memory in which agents record claims, proofs, failed attempts
+and methods, and audit each other's work; see~\cite{MathBrainPaper}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational
+resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+The programs behind Section~\ref{sec:num} and their output are at
+\url{https://github.com/yspennstate/critical-density-activated-random-walk-high-sleep-rate}.
+Math Brain is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results were developed with the Brain~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo}. An OpenAI Codex agent found the reversal argument, the restart inequality and the bounds~\eqref{eq:asym}, with a first proof.
+A Claude agent (Anthropic, Opus 5.6) rederived the proof, found the explicit bounds~\eqref{eq:main}, wrote the programs behind Section~\ref{sec:num} and wrote the manuscript. Another Claude agent checked every proof from the text alone and derived Proposition~\ref{prop:general}, whose proof the first agent then checked.
+The question is discussed by Kaufman and Meisel~\cite{KM25}. The paper rests on the density theorem of Hoffman, Johnson and Junge~\cite{HJJ24}, on the superadditivity of Forien~\cite{For25} and on the exact sampling of Levine and Liang~\cite{LL24}. The paper is part of a broader research project on the use of AI to prove open problems. The author directed the work and is responsible for the
+content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{AFG24}
+A.~Asselah, N.~Forien and A.~Gaudilli\`ere,
+\emph{The critical density for activated random walks is always less than~$1$},
+Ann.\ Probab.\ \textbf{52} (2024), 1607--1649. \url{https://doi.org/10.1214/23-AOP1674}
+\bibitem{BGH18}
+R.~Basu, S.~Ganguly and C.~Hoffman,
+\emph{Non-fixation for conservative stochastic dynamics on the line},
+Comm.\ Math.\ Phys.\ \textbf{358} (2018), 1151--1185. \url{https://doi.org/10.1007/s00220-017-3059-7}
+\bibitem{HTF3}
+A.~Erd\'elyi, W.~Magnus, F.~Oberhettinger and F.~G.~Tricomi,
+\emph{Higher transcendental functions, Vol.~III},
+McGraw--Hill, New York, 1955.
+\bibitem{For25}
+N.~Forien,
+\emph{A new proof of superadditivity and of the density conjecture for activated random walks on the line},
+preprint, 2025, arXiv:2502.02579v2.
+\bibitem{FHJMRR26}
+N.~Forien, C.~Hoffman, T.~Johnson, J.~Meisel, J.~Richey and L.~T.~Rolla,
+\emph{Explosivity in $1$-d activated random walk},
+Electron.\ Commun.\ Probab.\ \textbf{31} (2026), 1--7. \url{https://doi.org/10.1214/26-ECP806}
+\bibitem{GL82}
+D.~Griffeath and T.~M.~Liggett,
+\emph{Critical phenomena for Spitzer's reversible nearest particle systems},
+Ann.\ Probab.\ \textbf{10} (1982), 881--895. \url{https://doi.org/10.1214/aop/1176993711}
+\bibitem{Har78}
+T.~E.~Harris,
+\emph{Additive set-valued Markov processes and graphical methods},
+Ann.\ Probab.\ \textbf{6} (1978), 355--378. \url{https://doi.org/10.1214/aop/1176995523}
+\bibitem{HJJ24}
+C.~Hoffman, T.~Johnson and M.~Junge,
+\emph{The density conjecture for activated random walk},
+preprint, 2024, arXiv:2406.01731v2.
+\bibitem{HRR23}
+C.~Hoffman, J.~Richey and L.~T.~Rolla,
+\emph{Active phase for activated random walk on $\mathbb Z$},
+Comm.\ Math.\ Phys.\ \textbf{399} (2023), 717--735. \url{https://doi.org/10.1007/s00220-022-04572-x}
+\bibitem{KM25}
+H.~Kaufman and J.~Meisel,
+\emph{Asymptotic behavior of the critical density of activated random walk},
+preprint, 2025, arXiv:2512.00720v1.
+\bibitem{Lig83}
+T.~M.~Liggett,
+\emph{Attractive nearest particle systems},
+Ann.\ Probab.\ \textbf{11} (1983), 16--33. \url{https://doi.org/10.1214/aop/1176993656}
+\bibitem{LL24}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ \textbf{29} (2024), 1--20. \url{https://doi.org/10.1214/24-EJP1220}
+\bibitem{Rol20}
+L.~T.~Rolla,
+\emph{Activated random walks on $\mathbb Z^d$},
+Probab.\ Surv.\ \textbf{17} (2020), 478--544. \url{https://doi.org/10.1214/19-PS339}
+\bibitem{RS12}
+L.~T.~Rolla and V.~Sidoravicius,
+\emph{Absorbing-state phase transition for driven-dissipative stochastic dynamics on $\mathbb Z$},
+Invent.\ Math.\ \textbf{188} (2012), 127--150. \url{https://doi.org/10.1007/s00222-011-0344-5}
+\bibitem{RSZ19}
+L.~T.~Rolla, V.~Sidoravicius and O.~Zindy,
+\emph{Universality and sharpness in activated random walks},
+Ann.\ Henri Poincar\'e \textbf{20} (2019), 1823--1835. \url{https://doi.org/10.1007/s00023-019-00797-0}
+\bibitem{Shm26}
+Y.~Shmalo,
+\emph{A determinant comparison for activated random walk stationary laws, with conditional incompressibility in one dimension and near full occupancy in all dimensions},
+preprint, 2026. \url{https://doi.org/10.5281/zenodo.24995810}
+\bibitem{Spi77}
+F.~Spitzer,
+\emph{Stochastic time evolution of one dimensional infinite particle systems},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{83} (1977), 880--890. \url{https://doi.org/10.1090/S0002-9904-1977-14322-X}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026, \url{https://doi.org/10.5281/zenodo.24150837}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lp{0.5\textwidth}ll@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$\lambda$, $\rho_c(\lambda)$ & sleep rate, critical density & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[def:1]{p.~\pageref*{def:1}}}\\
+$t$, $\nu$ & $1/(2\lambda)$, Volterra's function & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[def:1]{p.~\pageref*{def:1}}}\\
+$V$, $N$ & interval $\{1,\dots,N-1\}$, position of its right end & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[def:2]{p.~\pageref*{def:2}}}\\
+$X_L$, $X_R$, $X$ & numbers of exits at $0$, at $N$, and in total & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[def:2]{p.~\pageref*{def:2}}}\\
+$W_N$, $Z_N$ & sums over gaps & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[eq:W]{p.~\pageref*{eq:W}}}\\
+$q$ & $\lambda/(1+\lambda)$ & \mbox{\hyperref[sec:facts]{Section~\ref*{sec:facts}}} & \mbox{\hyperref[def:4]{p.~\pageref*{def:4}}}\\
+$\pi$, $S_n$ & stationary law, its number of sleeping particles on $n$ sites & \mbox{\hyperref[sec:facts]{Section~\ref*{sec:facts}}} & \mbox{\hyperref[def:5]{p.~\pageref*{def:5}}}\\
+$\partial$, $R$, $A_s$, $*$ & targets, sites visited by an excursion, set process, added point & \mbox{\hyperref[sec:exits]{Section~\ref*{sec:exits}}} & \mbox{\hyperref[def:6]{p.~\pageref*{def:6}}}\\
+$\Phi$, $\Psi$, $D_T$ & map of a mark, its dual, the reversed set & \mbox{\hyperref[sec:exits]{Section~\ref*{sec:exits}}} & \mbox{\hyperref[def:7]{p.~\pageref*{def:7}}}\\
+$P$, $P_U$, $d(U)$ & jump matrix, its restriction to $U$, $\det(I_U-P_U)$ & \mbox{\hyperref[sec:exits]{Section~\ref*{sec:exits}}} & \mbox{\hyperref[def:10]{p.~\pageref*{def:10}}}\\
+$w(D)$ & weight of a set $D$ in the stationary law of the reversed chain & \mbox{\hyperref[sec:exits]{Section~\ref*{sec:exits}}} & \mbox{\hyperref[def:11]{p.~\pageref*{def:11}}}\\
+$e_D(x)$ & probability that the walk from $x$ hits $D$ or leaves $V$ before it returns to $x$ & \mbox{\hyperref[sec:exits]{Section~\ref*{sec:exits}}} & \mbox{\hyperref[def:14]{p.~\pageref*{def:14}}}\\
+$H_M$ & harmonic number & \mbox{\hyperref[sec:upper]{Section~\ref*{sec:upper}}} & \mbox{\hyperref[def:8]{p.~\pageref*{def:8}}}\\
+$u(z)$ & $-\log(1-z)$ & \mbox{\hyperref[sec:upper]{Section~\ref*{sec:upper}}} & \mbox{\hyperref[def:12]{p.~\pageref*{def:12}}}\\
+$H$ & set of empty sites of a stable configuration & \mbox{\hyperref[sec:lower]{Section~\ref*{sec:lower}}} & \mbox{\hyperref[def:13]{p.~\pageref*{def:13}}}\\
+$h$, $\delta$ & binary entropy, $1-\rho_c(\lambda)$ & \mbox{\hyperref[sec:lower]{Section~\ref*{sec:lower}}} & \mbox{\hyperref[def:9]{p.~\pageref*{def:9}}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

@@ -1,5 +1,7 @@
 # The critical density of activated random walk on the line at high sleep rate
 
+Zenodo: [doi:10.5281/zenodo.25627136](https://doi.org/10.5281/zenodo.25627136) (all versions).
+
 Yitzchak Shmalo
 
 In activated random walk on the integers, active particles perform independent simple random walks and fall asleep at rate λ when they are
